@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Kandukuri Ram Kishore — AI/ML, data engineering and software development projects.">
+  <title>Kandukuri Ram Kishore | AI/ML Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2e; --panel2: #17223b; --text: #edf2ff;
+      --muted: #aab6d3; --accent: #75a7ff; --accent2: #8be0cb;
+      --line: rgba(255,255,255,.10); --shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, Segoe UI, Arial, sans-serif; background:
+      radial-gradient(circle at 85% 5%, rgba(72,123,220,.18), transparent 28rem),
+      radial-gradient(circle at 5% 30%, rgba(64,186,161,.10), transparent 25rem), var(--bg);
+      color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .93rem; }
+    .navlinks a:hover, .textlink:hover { color: var(--accent2); }
+    .hero { padding: 95px 0 75px; display: grid; grid-template-columns: 1.5fr .8fr; gap: 45px; align-items: center; }
+    .eyebrow { color: var(--accent2); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.08; margin: 14px 0 18px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 650px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); }
+    .primary { color: #08101f; background: var(--accent); border-color: var(--accent); }
+    .secondary { background: rgba(255,255,255,.04); }
+    .profile-card { background: linear-gradient(145deg, rgba(117,167,255,.16), rgba(139,224,203,.07));
+      border: 1px solid var(--line); padding: 28px; border-radius: 22px; box-shadow: var(--shadow); }
+    .initials { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center;
+      font-size: 1.7rem; font-weight: 800; color: #091222; background: linear-gradient(135deg,var(--accent),var(--accent2)); }
+    .profile-card h3 { margin: 20px 0 4px; font-size: 1.25rem; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .quick div { background: rgba(0,0,0,.16); padding: 12px; border-radius: 12px; }
+    .quick strong { display: block; font-size: 1.1rem; color: var(--accent2); }
+    section { padding: 55px 0; }
+    .section-head { margin-bottom: 25px; }
+    .section-head small { color: var(--accent2); text-transform: uppercase; letter-spacing: 1.7px; font-weight: 700; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 5px 0; letter-spacing: -.7px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin-top: 6px; }
+    .panel { background: rgba(18,26,46,.86); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
+    .about-grid p { color: var(--muted); margin-top: 0; }
+    .info-list { display: grid; gap: 12px; }
+    .info-row { display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .info-row:last-child { border: 0; padding: 0; }
+    .info-row span:first-child { color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { padding: 7px 12px; border: 1px solid rgba(117,167,255,.24); border-radius: 999px;
+      color: #d8e5ff; background: rgba(117,167,255,.08); font-size: .9rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 100%; }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+    .project h3 { font-size: 1.22rem; margin: 0 0 8px; }
+    .project p { color: var(--muted); margin: 0 0 17px; }
+    .project .skills { margin-top: auto; padding-top: 6px; }
+    .project .tag { font-size: .78rem; padding: 5px 9px; }
+    .project-link { color: var(--accent2); font-weight: 700; display: inline-block; margin-top: 18px; }
+    .project-link:hover { text-decoration: underline; }
+    .timeline { border-left: 2px solid rgba(117,167,255,.45); margin-left: 7px; padding-left: 22px; }
+    .timeline-item { position: relative; padding: 0 0 25px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent2); left: -28px; top: 8px; box-shadow: 0 0 0 5px rgba(139,224,203,.12); }
+    .timeline-item h3 { margin: 0 0 3px; }
+    .timeline-item .meta { color: var(--accent2); font-size: .9rem; }
+    .timeline-item p { color: var(--muted); margin: 7px 0 0; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert { padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+    .cert span { display: block; color: var(--muted); font-size: .9rem; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap;
+      background: linear-gradient(120deg, rgba(117,167,255,.16), rgba(139,224,203,.08)); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 15px; color: var(--accent2); font-weight: 700; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; }
+      .profile-card { max-width: 480px; }
+      .project-grid, .cert-grid { grid-template-columns: 1fr; }
+      .navlinks { gap: 12px; font-size: .82rem; overflow-x: auto; }
+      .brand { white-space: nowrap; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1100px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .navlinks { width: 100%; padding-bottom: 3px; }
+      .info-row { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">RAM KISHORE<span>.</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">AI / ML • Data • Software Development</div>
+      <h1>Hi, I'm<br><span>Kandukuri Ram Kishore.</span></h1>
+      <p class="lead">A Computer Science graduate interested in Artificial Intelligence, Machine Learning, data engineering and building practical software solutions. I enjoy working with data, developing applications and learning emerging technologies.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore Projects</a>
+        <a class="btn secondary" href="mailto:ramkishorekandukuri@gmail.com">Contact Me</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="initials">KRK</div>
+      <h3>AI/ML Developer — Fresher</h3>
+      <p>Computer Science & Engineering (Cyber Security)</p>
+      <div class="quick">
+        <div><strong>4</strong><small>Featured projects</small></div>
+        <div><strong>2026</strong><small>Graduate profile</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><small>Introduction</small><h2>About Me</h2></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>I am a Computer Science and Engineering graduate with a Cyber Security focus, interested in applying programming and analytical skills to real-world problems. My project experience includes data quality assessment, web data extraction, machine-learning workflows, retrieval-augmented generation and web application development.</p>
+          <p>I am currently developing my skills in AI/ML and data-focused application development, with an interest in building reliable, useful and maintainable solutions.</p>
+        </div>
+        <div class="panel info-list">
+          <div class="info-row"><span>Location</span><strong>Hyderabad, Telangana</strong></div>
+          <div class="info-row"><span>Degree</span><strong>B.Tech, CSE</strong></div>
+          <div class="info-row"><span>College</span><strong>Malla Reddy Engineering College</strong></div>
+          <div class="info-row"><span>Graduation</span><strong>2026</strong></div>
+          <div class="info-row"><span>Program</span><strong>IITP-AIMLT-2603 · AI/ML</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><small>What I work with</small><h2>Technical Skills</h2>
+        <p class="section-intro">A selection of technologies and concepts used in my projects and learning.</p></div>
+      <div class="panel skills">
+        <span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span>
+        <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span>
+        <span class="tag">Machine Learning</span><span class="tag">Data Cleaning</span><span class="tag">Data Validation</span>
+        <span class="tag">Web Scraping</span><span class="tag">BeautifulSoup</span><span class="tag">Selenium</span>
+        <span class="tag">RAG</span><span class="tag">Sentence Transformers</span><span class="tag">ChromaDB</span>
+        <span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        <span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">SQLite</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><small>Selected work</small><h2>Projects</h2>
+        <p class="section-intro">Hands-on projects across data engineering, AI/ML and application development.</p></div>
+      <div class="project-grid">
+        <article class="panel project">
+          <div class="project-top"><h3>Zepto Data & AI Platform Capstone</h3></div>
+          <p>Developed an end-to-end data and AI platform combining web data extraction, data preprocessing, SQL analytics and machine-learning workflows. The project also includes a retrieval-augmented generation (RAG) assistant exposed through FastAPI. The repository uses demonstration datasets; it should not be interpreted as a live Zepto business-data integration.</p>
+          <div class="skills"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">SQLite</span><span class="tag">ChromaDB</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div>
+          <a class="project-link" href="https://github.com/RamKishore185/zepto-ai-ml-capstone" target="_blank" rel="noopener">View GitHub repository ↗</a>
+        </article>
+
+        <article class="panel project">
+          <div class="project-top"><h3>Data Accuracy Scoring Engine</h3></div>
+          <p>A data-quality assessment project focused on evaluating structured datasets, identifying quality issues and presenting an accuracy assessment. Its goal is to help users understand dataset reliability and recognize areas that may need correction.</p>
+          <div class="skills"><span class="tag">Data Quality</span><span class="tag">Data Validation</span><span class="tag">Python</span></div>
+          <a class="project-link" href="https://github.com/RamKishore185/Data-Accuracy-Scoring-Engine" target="_blank" rel="noopener">View GitHub repository ↗</a>
+        </article>
+
+        <article class="panel project">
+          <div class="project-top"><h3>Google Maps Data Scraping Using Python</h3></div>
+          <p>Built a Python web-scraping solution to collect publicly available business information such as names, addresses, ratings and contact details. Used data-processing tools to organize the extracted records for analysis and reporting.</p>
+          <div class="skills"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">BeautifulSoup</span><span class="tag">Pandas</span></div>
+          <a class="project-link" href="https://github.com/RamKishore185/Scraping-data-from-Google-Maps" target="_blank" rel="noopener">View GitHub repository ↗</a>
+        </article>
+
+        <article class="panel project">
+          <div class="project-top"><h3>Web-Based Community Volunteer Management and Engagement System</h3></div>
+          <p>Collaborated on a web application for community volunteer management. Contributed to backend development and application connectivity using Java and Spring, along with MySQL database integration and frontend-backend integration.</p>
+          <div class="skills"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">MySQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <span class="project-link">Infosys Springboard internship project</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><small>Practical experience</small><h2>Internship</h2></div>
+      <div class="panel timeline">
+        <div class="timeline-item">
+          <h3>Infosys Springboard Virtual Internship</h3>
+          <div class="meta">February 2026 – April 2026</div>
+          <p><strong>Project:</strong> Web-Based Community Volunteer Management and Engagement System</p>
+          <p>Worked as part of a team to develop a volunteer management web application. Contributed to backend development using Java and Spring, MySQL database integration, and frontend-backend connectivity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><small>Academic background</small><h2>Education</h2></div>
+      <div class="panel timeline">
+        <div class="timeline-item">
+          <h3>B.Tech — Computer Science & Engineering (Cyber Security)</h3>
+          <div class="meta">Malla Reddy Engineering College · 86.4%</div>
+        </div>
+        <div class="timeline-item">
+          <h3>Intermediate — MPC</h3>
+          <div class="meta">Sri Chaitanya Junior College · 96.7%</div>
+        </div>
+        <div class="timeline-item">
+          <h3>SSC</h3>
+          <div class="meta">Sri Vyshnavi Concept School · 100%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head"><small>Learning & development</small><h2>Certifications</h2></div>
+      <div class="cert-grid">
+        <div class="cert"><strong>Agentic AI Certified Foundations Associate</strong><span>Oracle</span></div>
+        <div class="cert"><strong>Azure AI Fundamentals</strong><span>Microsoft</span></div>
+        <div class="cert"><strong>Java Certification</strong><span>NPTEL</span></div>
+        <div class="cert"><strong>Python Programming</strong><span>Skill India Digital Hub</span></div>
+        <div class="cert"><strong>Data Structures and Algorithms</strong><span>Infosys Springboard</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="panel contact-box">
+        <div><div class="eyebrow">Let's connect</div><h2>Have an opportunity or project in mind?</h2>
+          <p class="section-intro">I'm open to entry-level opportunities in AI/ML, data and software development.</p></div>
+        <div class="contact-links">
+          <a href="mailto:ramkishorekandukuri@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/ram-kishore-kandukuri-351794272/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/RamKishore185" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Kandukuri Ram Kishore · Hyderabad, Telangana</div></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
